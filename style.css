@@ -18,6 +18,9 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
@@ -1583,5 +1586,109 @@ a, button {
     .contact-form button {
         width: 100%;
         justify-content: center;
+    }
+}
+
+/* =================================
+   PERFORMANCE OPTIMIZATION
+================================= */
+
+/* Reduce expensive blur rendering */
+
+.background-glow {
+    filter: blur(30px);
+}
+
+.navbar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.contact-form {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.primary-btn,
+.secondary-btn {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Lighter glowing effects */
+
+.skill-card::before,
+.project-card::before {
+    filter: blur(45px);
+}
+
+/* Mouse glow optimization */
+
+.mouse-glow {
+    width: 180px;
+    height: 180px;
+    filter: blur(4px);
+}
+
+/* Remove unnecessary GPU hints */
+
+.project-card {
+    will-change: auto;
+}
+
+/* Lighter reveal animations */
+
+.reveal {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Mobile performance */
+
+@media (max-width: 700px) {
+
+    .orbit {
+        animation: none !important;
+    }
+
+    .profile-card {
+        animation: none;
+    }
+
+    .mouse-glow {
+        display: none;
+    }
+
+    .background-glow {
+        filter: blur(20px);
+        opacity: 0.6;
+    }
+
+    .skill-card::before,
+    .project-card::before {
+        display: none;
+    }
+
+    .navbar {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}
+
+/* Respect reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
